@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import {
   Antonio,
   Cormorant_Garamond,
@@ -81,7 +82,10 @@ export default function RootLayout({
         <JsonLd data={buildWebSiteJsonLd()} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
