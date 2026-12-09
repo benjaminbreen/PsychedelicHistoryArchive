@@ -151,6 +151,20 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
           </div>
         </header>
 
+        <a
+          className="focus-ring mt-7 flex flex-col gap-1 rounded-md border border-archive-line bg-archive-surface p-4 shadow-sm transition hover:border-archive-violet sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+          href="/mkultra/index.html"
+        >
+          <span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-archive-muted">Research project</span>
+            <span className="mt-1 block text-[1.15rem] font-semibold text-archive-ink">MKULTRA Index</span>
+            <span className="mt-1 block text-sm leading-6 text-archive-muted">Research notes, open leads and a guide to the public records of the CIA’s MKULTRA program.</span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-archive-violet">
+            Open the index <ArrowRight className="h-4 w-4" />
+          </span>
+        </a>
+
         <section className="mt-7">
           {featured && <FeaturedCollection collection={featured} />}
           <div className={featured ? "mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4" : "grid gap-3 md:grid-cols-2 xl:grid-cols-4"}>

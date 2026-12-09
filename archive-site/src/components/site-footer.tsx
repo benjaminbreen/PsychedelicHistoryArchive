@@ -24,7 +24,8 @@ export function SiteFooter() {
                 ["Archive", "/archive"],
                 ["People", "/people"],
                 ["Topics", "/topics"],
-                ["Collections", "/collections"]
+                ["Collections", "/collections"],
+                ["MKULTRA Index", "/mkultra/index.html"]
               ]
             },
             {
@@ -45,9 +46,16 @@ export function SiteFooter() {
               <ul className="mt-3 space-y-2 text-sm">
                 {group.links.map(([label, href]) => (
                   <li key={label}>
-                    <Link className="transition hover:text-archive-violet" href={href}>
-                      {label}
-                    </Link>
+                    {href.endsWith(".html") ? (
+                      // Static pages in public/ are not Next routes, so use a plain link.
+                      <a className="transition hover:text-archive-violet" href={href}>
+                        {label}
+                      </a>
+                    ) : (
+                      <Link className="transition hover:text-archive-violet" href={href}>
+                        {label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
